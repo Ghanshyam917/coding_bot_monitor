@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Butterfly Log Monitor</title>
+    <style>
+      body{font-family:system-ui,Arial;margin:24px}
+      .card{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+      h1{margin:0 0 12px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+      .k{color:#555}
+      .v{font-weight:700;font-size:22px}
+    </style>
+  </head>
+  <body>
+    <h1>📊 Butterfly Log Monitor — Dashboard</h1>
+    <div class="grid">
+      <div class="card"><div class="k">Total errors today</div><div class="v">{{ stats.today.total_errors }}</div></div>
+      <div class="card"><div class="k">Critical</div><div class="v">{{ stats.today.critical }}</div></div>
+      <div class="card"><div class="k">High</div><div class="v">{{ stats.today.high }}</div></div>
+      <div class="card"><div class="k">GitHub Issues</div><div class="v">{{ stats.today.github_issues }}</div></div>
+    </div>
+    <p><a href="/patterns">Manage Patterns →</a></p>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Pattern Management</title>
+    <style>
+      body{font-family:system-ui,Arial;margin:24px}
+      table{border-collapse:collapse;width:100%}
+      th,td{border:1px solid #e5e7eb;padding:8px;text-align:left}
+      th{background:#f8fafc}
+      .btn{padding:6px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <h1>🧩 Pattern Management</h1>
+    <h2>Pending Patterns</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Regex</th><th>Severity</th><th>Category</th><th>Confidence</th><th>Occurrences</th><th></th></tr></thead>
+      <tbody>
+        {% for p in pending %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.pattern_name }}</td>
+          <td><code>{{ p.pattern_regex }}</code></td>
+          <td>{{ p.severity }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.confidence_score }}</td>
+          <td>{{ p.occurrence_count }}</td>
+          <td><button class="btn" onclick="approve({{ p.id }})">Approve</button></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No pending patterns 🎉</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:24px">Approved Patterns</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Regex</th><th>Severity</th><th>Category</th><th>Auto-Issue</th></tr></thead>
+      <tbody>
+        {% for p in approved %}
+        <tr>
+          <td>{{ p.pattern_name }}</td>
+          <td><code>{{ p.pattern_regex }}</code></td>
+          <td>{{ p.severity }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ 'Yes' if p.auto_create_issue else 'No' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No approved patterns yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <script>
+      async function approve(id){
+        const r = await fetch('/api/approve_pattern/'+id, {method:'POST'});
+        if(r.ok){ location.reload(); } else { alert('Failed'); }
+      }
+    </script>
+  </body>
+</html>

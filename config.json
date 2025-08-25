@@ -1,0 +1,14 @@
+{
+  "GITHUB_TOKEN": "",
+  "GITHUB_REPO": "",
+  "GITHUB_ENABLED": true,
+  "EMAIL_ENABLED": true,
+  "SMTP_HOST": "smtp.gmail.com",
+  "SMTP_PORT": 587,
+  "EMAIL_USERNAME": "",
+  "EMAIL_PASSWORD": "",
+  "EMAIL_RECIPIENTS": [""],
+  "DB_CONFIG": { "host": "localhost", "port": 5432, "dbname": "butterfly", "user": "postgres", "password": "1234" },
+  "AUTO_CREATE_ISSUES": true,
+  "SEVERITY_THRESHOLD": "MEDIUM"
+}
